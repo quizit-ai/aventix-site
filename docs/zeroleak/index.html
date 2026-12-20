@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -666,7 +666,30 @@
           <li><strong>Clean issues triggering a false positive:</strong> Review Detection Rules for overly broad custom regex rules (<code>[CUSTOM_*]</code>) and validate them with the Live Rule Tester.</li>
         </ul>
       </section>
-    </main>
+    
+    <h2>Data Residency</h2>
+    <p>ZeroLeak for Jira stores all persistent app data exclusively within Atlassian Forge Hosted Storage (Forge KVS), which automatically inherits the host Jira Cloud site's pinned data residency region (EU, US, AU, CA, DE, GB, CH, IN, JP, KR, SG).</p>
+
+    <h3>In-Scope End-User Data</h3>
+    <p>ZeroLeak for Jira stores all persistent app data exclusively within Atlassian Forge Hosted Storage (Forge KVS). In-scope End-User Data includes:</p>
+    <ul>
+      <li>Global and project-level configuration settings (scanning rules, custom regex rule definitions, email allowlists, and notification preferences)</li>
+      <li>Audit log records of detected events and automated redaction actions (issue key, project key, rule ID, action taken, and timestamp)</li>
+      <li>Metadata associated with scanned Jira issues and comments processed in memory during evaluation</li>
+    </ul>
+    <p>All scanning and rule evaluation occur 100% natively within Atlassian Forge with zero external data egress; no customer issue content, comments, or secrets are stored outside Atlassian's infrastructure.</p>
+
+    <h3>Out-of-Scope End-User Data</h3>
+    <p>ZeroLeak for Jira does not store any customer data outside Atlassian Forge. The following data types are out-of-scope for data residency (consistent with Atlassian platform-level behavior):</p>
+    <ul>
+      <li>Transient data in transit processed in memory during real-time scanning (not persisted outside Forge KVS)</li>
+      <li>Cached content, such as email notifications and notification payloads (up to 30 days)</li>
+      <li>Atlassian platform app, operational, and runtime execution logs</li>
+      <li>Atlassian account information (such as account IDs and profile metadata)</li>
+      <li>Platform-level app analytics and Marketplace telemetry</li>
+      <li>No third-party or external database storage is used</li>
+    </ul>
+</main>
   </div>
 
   <footer>
@@ -674,3 +697,4 @@
   </footer>
 </body>
 </html>
+
