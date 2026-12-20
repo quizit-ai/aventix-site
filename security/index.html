@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Policy — Aventix Solutions</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.65;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 32px;
+      background: #0b1120;
+      border-bottom: 1px solid #1e293b;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand span { color: #10b981; }
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+    nav a:hover { color: #fff; }
+    main {
+      max-width: 820px;
+      margin: 48px auto;
+      padding: 0 24px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 36px;
+    }
+    h1 { margin-top: 0; color: #fff; font-size: 32px; }
+    h2 { color: #fff; margin-top: 28px; font-size: 20px; }
+    p, li { color: #cbd5e1; }
+    a { color: #10b981; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/home">Aventix<span>Solutions</span></a>
+    <nav>
+      <a href="/home">Home</a>
+      <a href="/docs/zeroleak">ZeroLeak Docs</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/security">Security</a>
+      <a href="/terms">Terms</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <div class="card">
+      <h1>Security Policy</h1>
+      <p>Effective Date: December 20, 2026</p>
+
+      <h2>1. Architecture &amp; Zero External Data Egress</h2>
+      <p><strong>ZeroLeak for Jira</strong> runs 100% natively on Atlassian Forge. All scanning, rule evaluation, configuration, and audit log storage occur entirely within Atlassian's Forge Cloud infrastructure (Forge KVS). No customer issue data, comments, or secrets leave your Jira Cloud instance.</p>
+
+      <h2>2. Encryption &amp; Data Protection</h2>
+      <ul>
+        <li><strong>In Transit:</strong> All traffic between Jira Cloud and Atlassian Forge is encrypted using TLS 1.2+.</li>
+        <li><strong>At Rest:</strong> Persistent configuration and audit log metadata stored in Forge KVS inherit Atlassian Forge's platform-level encryption at rest.</li>
+        <li><strong>Data Residency:</strong> Forge KVS storage automatically inherits the host Jira Cloud site's pinned data residency region.</li>
+      </ul>
+
+      <h2>3. Access Control &amp; Least Privilege</h2>
+      <p>ZeroLeak for Jira requests only the minimum Forge scopes required to scan issues/comments and manage project rules. Multi-factor authentication (MFA) is enforced on all Aventix Solutions source code repositories and deployment accounts.</p>
+
+      <h2>4. Vulnerability Management &amp; SLAs</h2>
+      <p>We regularly scan dependencies for known vulnerabilities and follow Atlassian's Security Bug Fix Policy timelines for remediating reported issues (Critical: 10 days, High: 4 weeks, Medium: 12 weeks, Low: 25 weeks). Because ZeroLeak runs on Atlassian Forge, security fixes apply automatically upon deployment.</p>
+
+      <h2>5. Security Incident Response</h2>
+      <p>In the event of a security incident impacting ZeroLeak for Jira, Aventix Solutions will contain the issue, assess impact, notify Atlassian Marketplace Security within 24 hours via a P1 incident ticket, and notify affected customers without undue delay.</p>
+
+      <h2>6. Reporting a Vulnerability</h2>
+      <p>To report a security vulnerability in good faith, email <a href="mailto:support@aventix.app">support@aventix.app</a> with the affected app version, steps to reproduce, and observed impact.</p>
+    </div>
+  </main>
+</body>
+</html>
