@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroLeak for Jira — End-to-End User &amp; Administrator Guide | Aventix Solutions</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-surface-alt: #162032;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --teal: #0d9488;
+      --teal-light: #2dd4bf;
+      --blue: #1d4ed8;
+      --blue-light: #60a5fa;
+      --callout-bg: rgba(13, 148, 136, 0.12);
+      --callout-border: #0d9488;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      color: var(--teal-light);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: 0.92rem;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #fff;
+    }
+
+    /* Main Layout */
+    .page-wrapper {
+      max-width: 1120px;
+      width: 100%;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 2.25rem;
+      flex: 1;
+    }
+
+    /* Sidebar TOC */
+    aside.toc {
+      position: sticky;
+      top: 5rem;
+      align-self: start;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    aside.toc h3 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-light);
+      margin-bottom: 0.85rem;
+    }
+
+    aside.toc ul {
+      list-style: none;
+    }
+
+    aside.toc li {
+      margin-bottom: 0.45rem;
+    }
+
+    aside.toc a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.87rem;
+      display: block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    aside.toc a:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+
+    /* Article Content */
+    main {
+      min-width: 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 60%, #115e59 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-light);
+      background: rgba(13, 148, 136, 0.18);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero .subtitle {
+      font-size: 1.15rem;
+      color: #e2e8f0;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero .pillars {
+      font-size: 0.9rem;
+      color: var(--teal-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p.lead {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 0;
+    }
+
+    section.card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+      scroll-margin-top: 5rem;
+    }
+
+    section.card h2 {
+      font-size: 1.35rem;
+      color: #fff;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teal-light);
+      background: rgba(13, 148, 136, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 6px;
+      padding: 0.15rem 0.5rem;
+    }
+
+    section.card h3 {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin: 1.35rem 0 0.5rem;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+    }
+
+    ul, ol {
+      margin-left: 1.4rem;
+      margin-bottom: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    strong {
+      color: #f8fafc;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      color: var(--teal-light);
+      padding: 0.1rem 0.38rem;
+      border-radius: 5px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-surface-alt);
+      color: #f8fafc;
+      font-weight: 600;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    td {
+      color: var(--text-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-global {
+      background: rgba(29, 78, 216, 0.25);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+    }
+
+    .badge-project {
+      background: rgba(13, 148, 136, 0.25);
+      color: #5eead4;
+      border: 1px solid rgba(45, 212, 191, 0.4);
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--callout-bg);
+      border-left: 4px solid var(--callout-border);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.2rem;
+      margin: 1.1rem 0;
+      color: #e2e8f0;
+      font-size: 0.93rem;
+    }
+
+    .callout strong {
+      color: var(--teal-light);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 2rem;
+    }
+
+    footer a {
+      color: var(--teal-light);
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .page-wrapper {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      aside.toc {
+        position: static;
+      }
+
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+
+      section.card {
+        padding: 1.35rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/home">Aventix<span>Solutions</span></a>
+    <nav>
+      <a href="/home">Home</a>
+      <a href="/docs/zeroleak" class="active">ZeroLeak Docs</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="page-wrapper">
+    <aside class="toc" aria-label="Table of Contents">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#overview">Document Overview</a></li>
+        <li><a href="#where-to-find">01. Where to Find ZeroLeak</a></li>
+        <li><a href="#governance">02. Dual-Tier Governance</a></li>
+        <li><a href="#dashboard">03. Dashboard Tab</a></li>
+        <li><a href="#detection-rules">04. Detection Rules Tab</a></li>
+        <li><a href="#settings">05. Settings Tab</a></li>
+        <li><a href="#notifications">06. Email Notifications</a></li>
+        <li><a href="#backlog-scan">07. Historical Backlog Scan</a></li>
+        <li><a href="#audit-log">08. Audit Log &amp; Reporting</a></li>
+        <li><a href="#permissions">09. Permissions &amp; Troubleshooting</a></li>
+      </ul>
+    </aside>
+
+    <main>
+      <div class="hero">
+        <span class="eyebrow">Aventix Solutions &bull; Official Guide</span>
+        <h1>ZeroLeak for Jira</h1>
+        <div class="subtitle">End-to-End User &amp; Administrator Guide</div>
+        <div class="pillars">Automated PII, Secret &amp; Credential Detection &nbsp;&bull;&nbsp; Auto-Redaction &nbsp;&bull;&nbsp; Zero-Egress Governance</div>
+        <p class="lead">
+          ZeroLeak for Jira automatically detects, flags, and redacts sensitive data&mdash;including AWS access keys,
+          Social Security Numbers, payment cards, Slack bot tokens, and external email addresses&mdash;across Jira Cloud
+          issues, comments, and supported attachments. Built 100% natively on Atlassian Forge (Node.js 22.x) with zero
+          external egress, customer data never leaves Atlassian&rsquo;s infrastructure.
+        </p>
+      </div>
+
+      <!-- Document Metadata -->
+      <section id="overview" class="card">
+        <h2>Document Information</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Document Property</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Vendor</strong></td>
+                <td>Aventix Solutions</td>
+              </tr>
+              <tr>
+                <td><strong>Product</strong></td>
+                <td>ZeroLeak for Jira (<code>aventix-zeroleak-scanner</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Platform</strong></td>
+                <td>Atlassian Jira Cloud &mdash; 100% Forge-Native (Node.js 22.x)</td>
+              </tr>
+              <tr>
+                <td><strong>Data Residency &amp; Privacy</strong></td>
+                <td>Zero-Egress Forge KVS (Metadata-Only Audit Logs)</td>
+              </tr>
+              <tr>
+                <td><strong>Target Audience</strong></td>
+                <td>Jira Administrators, Project Administrators, Security &amp; Compliance Teams</td>
+              </tr>
+              <tr>
+                <td><strong>Document Version</strong></td>
+                <td>1.0 &nbsp;&bull;&nbsp; December 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 01 -->
+      <section id="where-to-find" class="card">
+        <h2><span class="sec-num">01</span> Where to Find ZeroLeak in Jira</h2>
+        <p>ZeroLeak provides two dedicated administration consoles tailored to your organizational role. Jira Administrators define the global baseline, while Project Administrators manage project-level overrides where permitted.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope</th>
+                <th>Navigation Path</th>
+                <th>Badge</th>
+                <th>Who Can Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Global Baseline</strong></td>
+                <td>Settings (&#9881;) &rarr; Apps &rarr; ZeroLeak (Global)</td>
+                <td><span class="badge badge-global">GLOBAL LEVEL</span></td>
+                <td>Jira Administrators (<code>ADMINISTER</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Project Override</strong></td>
+                <td>Project Settings &rarr; Apps &rarr; ZeroLeak Rules</td>
+                <td><span class="badge badge-project">PROJECT LEVEL</span></td>
+                <td>Project Administrators (<code>ADMINISTER_PROJECTS</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Status Indicator:</strong> The top-right badge displays your current operational mode (for example, <code>ACTIVE &middot; AUTO-REDACT</code>).</li>
+          <li><strong>Project Scope:</strong> On Project Level screens, the active project key is displayed next to the PROJECT LEVEL badge (e.g., <code>Scope: KRMH</code>).</li>
+        </ul>
+      </section>
+
+      <!-- 02 -->
+      <section id="governance" class="card">
+        <h2><span class="sec-num">02</span> How Dual-Tier Governance Works</h2>
+        <p>ZeroLeak uses a hierarchical configuration model so organizations can enforce strict security baselines globally while giving individual project teams controlled flexibility:</p>
+        <ul>
+          <li><strong>Stricter-Mode-Wins:</strong> Response modes are ranked (<code>Flag Only</code> &lt; <code>Auto-Redact</code> &lt; <code>Both: Redact + Label + Comment</code>). A project override can choose a stricter mode than the global baseline, but it cannot downgrade below the global minimum.</li>
+          <li><strong>Locked Rules:</strong> Any built-in rule locked by a Jira Administrator globally cannot be disabled by a Project Administrator.</li>
+          <li><strong>Allowlist Unioning:</strong> Email domains allowed at the project level are combined (unioned) with global allowlisted domains so approved internal domains are never accidentally blocked.</li>
+          <li><strong>Override Control:</strong> Jira Administrators can toggle <em>&lsquo;Allow Project Admins to override &amp; add project-specific rules&rsquo;</em> inside Global Settings.</li>
+        </ul>
+      </section>
+
+      <!-- 03 -->
+      <section id="dashboard" class="card">
+        <h2><span class="sec-num">03</span> Dashboard Tab</h2>
+        <p>The Dashboard tab gives administrators an at-a-glance compliance and activity overview for the active scope:</p>
+        <ul>
+          <li><strong>Total Events Logged:</strong> Cumulative count of detection events recorded (up to the 200 most recent entries per scope).</li>
+          <li><strong>Items Redacted / Items Flagged:</strong> Real-time breakdown of automated redactions versus flag-only alerts.</li>
+          <li><strong>Active Rules:</strong> Total number of enabled built-in and custom detection rules protecting the scope.</li>
+        </ul>
+        <div class="callout">
+          <strong>ZERO-KNOWLEDGE COMPLIANCE:</strong> Raw secrets, passwords, and PII are never stored in Forge Storage. Only metadata&mdash;issue key, source location, rule ID, action taken, timestamp, and match count&mdash;is recorded in audit logs.
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section id="detection-rules" class="card">
+        <h2><span class="sec-num">04</span> Detection Rules Tab</h2>
+        <h3>Built-In Detection Rules</h3>
+        <p>Enable or disable pre-configured, checksum-verified rules designed to minimize false positives:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Built-In Rule</th>
+                <th>What It Detects</th>
+                <th>Validation / Scope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AWS Access Keys</strong></td>
+                <td>Leaked AWS access key patterns in text and comments</td>
+                <td>Pattern-verified</td>
+              </tr>
+              <tr>
+                <td><strong>Social Security Numbers (SSNs)</strong></td>
+                <td>US SSN formatted identifiers</td>
+                <td>Pattern-verified</td>
+              </tr>
+              <tr>
+                <td><strong>Credit Card Numbers</strong></td>
+                <td>Payment card numbers pasted in issues/comments</td>
+                <td>Luhn checksum validated</td>
+              </tr>
+              <tr>
+                <td><strong>Slack Bot Tokens</strong></td>
+                <td>Accidentally pasted Slack credentials</td>
+                <td>Prefix &amp; token pattern</td>
+              </tr>
+              <tr>
+                <td><strong>External Email Addresses</strong></td>
+                <td>Email addresses outside allowlisted domains</td>
+                <td>Compared against allowlist union</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Custom Regex Rules</h3>
+        <p>Administrators can create custom detection rules for internal tokens, customer IDs, or proprietary secrets:</p>
+        <ol>
+          <li>Enter a friendly <strong>Rule Name</strong>, <strong>Regex Pattern</strong>, and optional <strong>Mask Text</strong>.</li>
+          <li>Click <strong>Add Rule</strong>, then click <strong>Save Rules</strong> to persist the rule to Forge KVS.</li>
+          <li>Each custom rule displays a unique generated identifier (<code>[CUSTOM_*]</code>) alongside its friendly name so you can trace detections directly in the Audit Log.</li>
+        </ol>
+
+        <h3>Live Rule Tester</h3>
+        <p>Before deploying new rules to production, paste sample (fake) text into the <strong>Live Rule Tester</strong> box and click <strong>Test Detection</strong>. It immediately displays which rule IDs matched, the match count, and the redacted output preview&mdash;without modifying any Jira issues.</p>
+      </section>
+
+      <!-- 05 -->
+      <section id="settings" class="card">
+        <h2><span class="sec-num">05</span> Settings Tab</h2>
+        <h3>General &amp; Response Mode</h3>
+        <ul>
+          <li><strong>Enable ZeroLeak:</strong> Turn scanning on or off for the Global baseline or an individual project.</li>
+          <li><strong>Flag Only (Safe Start):</strong> Logs the event and optionally adds labels or comments without modifying issue text.</li>
+          <li><strong>Auto-Redact (ADF Text):</strong> Automatically masks sensitive strings in issue summaries, descriptions, and comments.</li>
+          <li><strong>Both (Redact + Label + Comment):</strong> Applies redaction, adds compliance labels, and posts a warning comment.</li>
+          <li><strong>AI / Governance Sensitivity Label:</strong> Automatically applies a governance label (default: <code>sensitivity:restricted</code>) to flagged issues.</li>
+          <li><strong>Scan Attachments:</strong> Scans <code>.txt</code>, <code>.csv</code>, <code>.json</code>, <code>.env</code>, <code>.docx</code>, <code>.xlsx</code>, and <code>.pdf</code> attachments (files exceeding the size limit are skipped and logged).</li>
+          <li><strong>Add Compliance Label (<code>pii-detected</code>):</strong> Tags affected issues for rapid JQL filtering and executive reporting.</li>
+          <li><strong>Post Warning Comment:</strong> Adds a non-sensitive warning comment summarizing where the match occurred and any exposure risk note (such as when no Issue Security Level is set).</li>
+        </ul>
+
+        <h3>Active Containment (Issue Security Level)</h3>
+        <p>Toggle <em>&lsquo;Auto-restrict Issue Security Level on detection&rsquo;</em> and enter a valid <strong>Target Issue Security Level ID</strong> from your Jira Issue Security Schemes. When a leak is detected, ZeroLeak automatically tightens issue visibility to that security level.</p>
+      </section>
+
+      <!-- 06 -->
+      <section id="notifications" class="card">
+        <h2><span class="sec-num">06</span> Native Jira Email Notifications</h2>
+        <p>ZeroLeak sends metadata-only email alerts using Jira&rsquo;s native <code>/rest/api/3/issue/{issueIdOrKey}/notify</code> API&mdash;requiring no external SMTP servers, no API keys, and maintaining zero external egress.</p>
+        <ol>
+          <li>Navigate to <strong>Settings &rarr; Email Notifications (Native Jira)</strong>.</li>
+          <li>Toggle <em>&lsquo;Send email alert when an issue is flagged&rsquo;</em> to <strong>ON</strong>.</li>
+          <li>Select recipients using the <strong>Notify Reporter</strong>, <strong>Notify Assignee</strong>, and <strong>Notify Project Admins</strong> toggles, plus the <strong>Notify Role</strong> and <strong>Notify Group</strong> multi-select dropdowns.</li>
+          <li>Configure <strong>Alert Cooldown</strong> (None, 5 minutes, 15 minutes, or 60 minutes) to prevent notification storms during rapid edits or comment threads.</li>
+          <li>Click <strong>Save Settings</strong> to activate alerts.</li>
+        </ol>
+        <div class="callout">
+          <strong>PRIVACY GUARANTEE:</strong> Email alerts contain only the issue key, triggered rule IDs, detection location, and action taken. Raw secrets and PII are never transmitted inside notification emails.
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section id="backlog-scan" class="card">
+        <h2><span class="sec-num">07</span> Historical Backlog Scan</h2>
+        <p>To audit existing issues created before ZeroLeak was installed:</p>
+        <ol>
+          <li>Open the <strong>Dashboard</strong> tab and locate the <strong>Historical Backlog Scan</strong> panel.</li>
+          <li>Select your lookback window (for example, the last 30 days) and run the scan (up to 50 issues per batch).</li>
+          <li>ZeroLeak scans issue summaries and descriptions using your merged effective configuration, applies redactions or labels according to your active Response Mode, and records all findings in the Audit Log.</li>
+        </ol>
+      </section>
+
+      <!-- 08 -->
+      <section id="audit-log" class="card">
+        <h2><span class="sec-num">08</span> Audit Log &amp; Compliance Reporting</h2>
+        <p>The Audit Log tab provides a searchable, metadata-only history of detections, redactions, and skipped attachments:</p>
+        <ul>
+          <li><strong>Columns Captured:</strong> Timestamp, Issue Key, Source (<code>summary</code>, <code>description</code>, <code>comment</code>, <code>attachment</code>, or <code>backlog-*</code>), Rule ID, Action (<code>REDACTED</code>, <code>FLAGGED</code>, <code>SKIPPED</code>), Match Count, and Actor.</li>
+          <li><strong>Export to CSV:</strong> Export your scope&rsquo;s audit history for GDPR, SOC 2, or ISO 27001 evidence reviews.</li>
+          <li><strong>Clear Audit Logs:</strong> Administrators can clear logs for the active scope only (Global or the current Project).</li>
+        </ul>
+      </section>
+
+      <!-- 09 -->
+      <section id="permissions" class="card">
+        <h2><span class="sec-num">09</span> Permissions &amp; Troubleshooting</h2>
+        <h3>Required Atlassian Forge Scopes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>read:jira-work</code></td>
+                <td>Read issue fields, comments, attachments, and project roles.</td>
+              </tr>
+              <tr>
+                <td><code>write:jira-work</code></td>
+                <td>Redact text, add compliance labels, update security levels, post warning comments, and send native Jira notifications.</td>
+              </tr>
+              <tr>
+                <td><code>read:jira-user</code></td>
+                <td>Populate Jira Group dropdowns inside Email Notifications settings.</td>
+              </tr>
+              <tr>
+                <td><code>storage:app</code></td>
+                <td>Persist dual-tier rules, allowlists, cooldown timestamps, and metadata-only audit logs in Forge KVS.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Quick Troubleshooting</h3>
+        <ul>
+          <li><strong>Settings changes are not saving:</strong> Confirm you hold Jira Administrator permission for ZeroLeak (Global) or Project Administrator permission for ZeroLeak Rules.</li>
+          <li><strong>Project cannot disable a rule or switch to Flag Only:</strong> Check ZeroLeak (Global)&mdash;the rule may be locked in <code>lockedRules</code>, or the global Response Mode is stricter than the project override.</li>
+          <li><strong>Email alerts are not arriving:</strong> Verify Email Notifications is enabled, at least one recipient toggle/role/group is selected, and the issue is not within the Alert Cooldown window.</li>
+          <li><strong>Clean issues triggering a false positive:</strong> Review Detection Rules for overly broad custom regex rules (<code>[CUSTOM_*]</code>) and validate them with the Live Rule Tester.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    &copy; 2026 Aventix Solutions. All rights reserved. &nbsp;&bull;&nbsp; Built on Atlassian Forge &nbsp;&bull;&nbsp; Support: <a href="mailto:support@aventix.app">support@aventix.app</a>
+  </footer>
+</body>
+</html>
